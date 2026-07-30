@@ -1,0 +1,70 @@
+<p>perfil.component works!</p>
+<div class="personajes-container">
+  <h2>Lista de Personajes</h2>
+  
+  <ul class="personajes-lista">
+    @for (personaje of perfiles; track personaje.id) {
+      <li>{{ personaje.name }}</li>
+    }
+  </ul>
+</div>
+<div class="personajes-container">
+  <h2 class="mat-headline-5">Lista de Personajes</h2>
+
+  <div class="row">
+    @for (personaje of perfiles; track personaje.id) {
+      <div class="col-12 mb-3">
+        <div class="d-flex justify-content-between align-items-center p-3 border rounded">
+          <span class="fw-bold">{{ personaje.name }}</span>
+          <button class="btn btn-primary btn-sm" (click)="seleccionarPersonaje(personaje)">
+            Ver
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Card con información del personaje seleccionado -->
+<!-- FONDO OSCURO (OVERLAY) -->
+@if (personajeSeleccionado) {
+  <div class="modal-overlay" (click)="cerrarCard()">
+    
+    <!-- MODAL CENTRADO -->
+    <div class="modal-container" (click)="$event.stopPropagation()">
+      
+      <!-- BOTÓN CERRAR (X) -->
+      <button class="modal-close" (click)="cerrarCard()">✕</button>
+      
+      <!-- CONTENIDO DEL MODAL -->
+      <div class="modal-header">
+        <h2>{{ personajeSeleccionado.name }}</h2>
+        <p class="occupation">{{ personajeSeleccionado.occupation }}</p>
+      </div>
+      
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-4">
+            <img [src]="personajeSeleccionado.portrait_path" 
+                 alt="{{ personajeSeleccionado.name }}" 
+                 class="img-fluid">
+          </div>
+          <div class="col-8">
+            <p><strong>Edad:</strong> {{ personajeSeleccionado.age }}</p>
+            <p><strong>Fecha nacimiento:</strong> {{ personajeSeleccionado.birthdate | date:'dd/MM/yyyy' }}</p>
+            <p><strong>Género:</strong> {{ personajeSeleccionado.gender }}</p>
+            <p><strong>Estado:</strong> {{ personajeSeleccionado.status }}</p>
+            
+            <p><strong>Frases:</strong></p>
+            <ul>
+              @for (frase of personajeSeleccionado.phrases; track $index) {
+                <li>"{{ frase }}"</li>
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+}
+</div>
