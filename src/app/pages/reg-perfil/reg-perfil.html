@@ -1,0 +1,10 @@
+<p>reg-perfil works!</p>
+<div class="modal">
+  <h2>Registro de Perfil</h2>
+  
+  <input placeholder="Nombre" #nombre />
+  <input placeholder="Email" #email />
+  
+  <button (click)="guardarDatos(nombre.value, email.value)">Guardar</button>
+  <button (click)="cancelar()">Cancelar</button>
+</div>

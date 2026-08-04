@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Perfil } from '../pages.model';
 import { CommonModule } from '@angular/common';
+import { RegPerfil } from "../reg-perfil/reg-perfil";
 
 @Component({
   selector: 'app-perfil',
-  imports: [CommonModule],
+  imports: [CommonModule, RegPerfil],
   templateUrl: './perfil.component.html',
   styleUrl: './perfil.component.css',
 })
@@ -55,7 +56,21 @@ export class PerfilComponent {
     ],
     status: 'Alive'
   }];
-    personajeSeleccionado: Perfil | null = null;
+  personajeSeleccionado: Perfil | null = null;
+  mostrarModal = signal(false);
+
+  abrirModal() {
+    this.mostrarModal.set(true);
+  }
+
+  cerrarModal() {
+    this.mostrarModal.set(false);
+  }
+
+  guardarPerfil(datos: any) {
+    console.log('Datos recibidos:', datos);
+    this.cerrarModal();
+  }
 
   seleccionarPersonaje(personaje: Perfil) {
     this.personajeSeleccionado = personaje;
