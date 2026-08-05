@@ -1,7 +1,8 @@
-import { Component, signal } from '@angular/core';
-import { Perfil } from '../pages.model';
+import { Component, OnInit, signal } from '@angular/core';
+import { Character, Perfil } from '../pages.model';
 import { CommonModule } from '@angular/common';
 import { RegPerfil } from "../reg-perfil/reg-perfil";
+import { SimpsonsService } from '../simpson.service';
 
 @Component({
   selector: 'app-perfil',
@@ -9,7 +10,10 @@ import { RegPerfil } from "../reg-perfil/reg-perfil";
   templateUrl: './perfil.component.html',
   styleUrl: './perfil.component.css',
 })
-export class PerfilComponent {
+export class PerfilComponent implements OnInit {
+  ngOnInit(): void {
+    this.loadCharacters();
+  }
   perfiles: Perfil[] = [{
     id: 1,
     age: 39,
@@ -59,6 +63,12 @@ export class PerfilComponent {
   personajeSeleccionado: Perfil | null = null;
   mostrarModal = signal(false);
 
+  characters: Character[] = [];
+  loading: boolean = false;
+  error: string | null = null;
+
+  constructor(private simpsonsService: SimpsonsService) {}
+
   abrirModal() {
     this.mostrarModal.set(true);
   }
@@ -78,5 +88,22 @@ export class PerfilComponent {
 
   cerrarCard() {
     this.personajeSeleccionado = null;
+  }
+    loadCharacters(): void {
+    this.loading = true;
+    this.error = null;
+
+    this.simpsonsService.getCharacters()
+      .subscribe({
+        next: (response) => {
+          this.characters = response.results;
+          this.loading = false;
+        },
+        error: (err) => {
+          this.error = err.message || 'Error al cargar los personajes';
+          this.loading = false;
+          console.error('Error:', err);
+        }
+      });
   }
 }

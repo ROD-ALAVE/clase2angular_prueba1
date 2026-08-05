@@ -80,3 +80,30 @@
   </div>
   }
 </div>
+
+<!-- src/app/components/characters/characters.component.html -->
+<div *ngIf="loading">Cargando...</div>
+<div *ngIf="error">{{ error }}</div>
+
+<table *ngIf="!loading && !error && characters.length > 0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Edad</th>
+      <th>Género</th>
+      <th>Ocupación</th>
+      <th>Estado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let character of characters">
+      <td>{{ character.id }}</td>
+      <td>{{ character.name }}</td>
+      <td>{{ character.age || 'Desconocida' }}</td>
+      <td>{{ character.gender }}</td>
+      <td>{{ character.occupation }}</td>
+      <td>{{ character.status }}</td>
+    </tr>
+  </tbody>
+</table>
